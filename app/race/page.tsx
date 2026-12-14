@@ -51,9 +51,9 @@ export default function Race() {
   }
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-xl font-bold">Last item race</h1>
-      <p className="text-sm text-gray-600">
+    <div className="page space-y-5">
+      <h1 className="text-2xl font-bold">Last item race</h1>
+      <p className="text-slate-600 max-w-3xl">
         Resets &quot;Limited Edition Vinyl&quot; to 1 unit, then Alice and Bob check out at the same moment.
         Only one order can get the item. Then the same payment event is sent twice and is applied only once.
       </p>
@@ -64,8 +64,8 @@ export default function Race() {
       {results.length > 0 && (
         <div className="grid md:grid-cols-2 gap-3">
           {results.map((r) => (
-            <div key={r.who} className={`card ${r.status === 200 ? "border-green-500" : "border-red-400"}`}>
-              <div className="font-semibold capitalize">{r.who}</div>
+            <div key={r.who} className={`card ${r.status === 200 ? "border-green-400 bg-green-50" : "border-red-300 bg-red-50"}`}>
+              <div className="font-semibold capitalize text-lg">{r.who}</div>
               <div className="text-sm">
                 {r.status === 200
                   ? `Got it: order #${r.body.orderId} (${price(r.body.total ?? 0)})`
@@ -76,7 +76,7 @@ export default function Race() {
         </div>
       )}
       {payLog.length > 0 && (
-        <ul className="card text-sm font-mono">{payLog.map((l) => <li key={l}>{l}</li>)}</ul>
+        <ul className="card text-sm font-mono space-y-1">{payLog.map((l) => <li key={l}>{l}</li>)}</ul>
       )}
     </div>
   );
