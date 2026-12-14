@@ -3,7 +3,7 @@ import { badRequest } from "../errors";
 
 export async function getCart(userId: string) {
   return query(
-    `SELECT c.sku_id, c.qty, s.label, s.price_cents, s.stock, p.id AS product_id, p.name
+    `SELECT c.sku_id, c.qty, s.label, s.price_cents, s.stock, p.id AS product_id, p.name, p.category
        FROM cart_items c JOIN skus s ON s.id = c.sku_id JOIN products p ON p.id = s.product_id
       WHERE c.user_id = $1 ORDER BY p.name`,
     [userId],
