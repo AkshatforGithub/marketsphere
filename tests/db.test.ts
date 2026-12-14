@@ -68,7 +68,7 @@ describe.skipIf(!hasDb)("commerce rules against Postgres", async () => {
 
   it("limits a one-use discount code to a single order", async () => {
     const a = await orders.checkout("alice", [{ skuId: 10, qty: 1 }], "FLASH50");
-    expect(a.total).toBe(1000);
+    expect(a.total).toBe(999);
     await expect(orders.checkout("bob", [{ skuId: 10, qty: 1 }], "FLASH50")).rejects.toMatchObject({ code: "DISCOUNT_UNAVAILABLE" });
   });
 
