@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MarketSphere
 
-## Getting Started
+A multi-vendor marketplace. Sellers manage their catalog and stock. Customers browse, add items to a cart, check out, pay, track orders, request returns and leave reviews. Admins handle refunds and see seller settlements.
 
-First, run the development server:
+Built with Next.js (App Router, TypeScript, Tailwind) and PostgreSQL.
+
+## Features
+
+- **Catalog**: search, category filter, product pages with variants (SKUs) and reviews
+- **Cart and checkout**: stock is checked and taken inside one database transaction, and discount codes have usage limits
+- **Last item protection**: SKU rows are locked during checkout, so if two customers buy the last unit at the same time, only one order goes through
+- **Payments (sandbox)**: each payment event has an id and is applied once, so a repeated event never pays an order twice
+- **Order flow**: placed → paid → shipped → delivered → return requested → refunded (orders can also be cancelled before payment)
+- **Refunds**: one refund per order, and refunded or cancelled items go back into stock
+- **Seller portal**: add products, edit price and stock of your own products only
+- **Admin report**: totals plus gross sales, 10% commission and payout per seller
+- **Shopping assistant**: ask in plain language ("something warm under $30"). It searches the catalog and shows which products the answer is based on. With an AI Gateway key it writes the answer with a model.
+- **Race demo** (`/race`): runs two simultaneous checkouts for the last item and sends a duplicate payment event
+
+## Users
+
+Use the **Acting as** dropdown in the header to switch between Alice and Bob (customers), Northwind Goods and Urban Threads (sellers), and Admin. The API scopes every request to the selected user: customers see their own orders, and sellers edit only their own products.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # set DATABASE_URL (Postgres, e.g. Neon)
+npm run db:setup             # create tables and load sample data
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Postgres connection string |
+| `AI_GATEWAY_API_KEY` | optional, model answers for the assistant |
+| `AI_MODEL` | optional, defaults to `openai/gpt-5-mini` |
+| `AI_ENABLED` | set to `false` to turn the assistant off |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test
+```
 
-## Learn More
+Unit tests cover pricing, discounts, commission, order status rules and the assistant helpers. When `DATABASE_URL` is set, database tests also run:
 
-To learn more about Next.js, take a look at the following resources:
+- concurrent last-item checkout
+- duplicate payment events
+- double refunds
+- one-use discount codes
+- seller isolation
+- invalid status changes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The database tests reset the data to the seed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API
 
-## Deploy on Vercel
+| Method | Path | Who |
+| --- | --- | --- |
+| GET | `/api/health` | anyone |
+| GET | `/api/products?q=&category=` | anyone |
+| GET | `/api/products/:id` | anyone |
+| POST | `/api/products` | seller |
+| POST | `/api/products/:id/reviews` | customer (after delivery) |
+| GET/POST | `/api/cart` | customer |
+| POST | `/api/checkout` | customer |
+| GET | `/api/orders` | everyone, scoped to the selected user |
+| POST | `/api/orders/:id/pay` `{ eventId }` | customer |
+| POST | `/api/orders/:id/status` `{ to }` | customer / seller / admin |
+| POST | `/api/orders/:id/refund` | admin |
+| GET | `/api/seller/products` | seller |
+| PATCH | `/api/skus/:id` | seller (own products) |
+| GET | `/api/admin/report` | admin |
+| POST | `/api/assistant` `{ question }` | anyone |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The selected user is sent in the `x-demo-user` header. Errors look like `{ "error": { "code": "OUT_OF_STOCK", "message": "..." } }`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project structure
+
+```
+app/            pages and API routes
+lib/services/   catalog, cart, orders, seller, admin, reviews
+lib/            db pool, pricing, order status rules, assistant
+db/             schema.sql and seed.sql
+tests/          vitest tests
+```
