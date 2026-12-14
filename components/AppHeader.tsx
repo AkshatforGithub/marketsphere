@@ -38,11 +38,11 @@ export default function AppHeader() {
 
   return (
     <header className="bg-white border-b border-slate-200">
-      <div className="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center gap-6">
-        <Link href={navByRole[user.role][0][0]} className="flex items-center gap-2.5 font-bold text-lg">
+      <div className="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center gap-3 md:gap-6">
+        <Link href={navByRole[user.role][0][0]} className="flex items-center gap-2.5 font-bold text-lg shrink-0">
           <Logo /> <span className="hidden sm:inline">MarketSphere</span>
         </Link>
-        <nav className="flex gap-5 text-[15px] font-medium overflow-x-auto">
+        <nav className="flex gap-4 md:gap-5 text-sm md:text-[15px] font-medium overflow-x-auto whitespace-nowrap">
           {navByRole[user.role].map(([href, label]) => (
             <Link key={href} href={href} className={pathname.startsWith(href) ? "text-indigo-600" : "text-slate-600 hover:text-slate-900"}>
               {label}

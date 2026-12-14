@@ -21,7 +21,13 @@ Built with Next.js (App Router, TypeScript, Tailwind) and PostgreSQL.
 
 ## Users
 
-Use the **Acting as** dropdown in the header to switch between Alice and Bob (customers), Northwind Goods and Urban Threads (sellers), and Admin. The API scopes every request to the selected user: customers see their own orders, and sellers edit only their own products.
+The app opens on a **Choose who you are** screen with five demo accounts: Alice and Bob (customers), Northwind Goods and Urban Threads (sellers), and Admin. Each role lands on its own home page:
+
+- customer: Shop
+- seller: My catalog
+- admin: Report
+
+Use the user pill in the top bar to switch. The API scopes every request to the selected user: customers see their own orders, and sellers edit only their own products.
 
 ## Run locally
 

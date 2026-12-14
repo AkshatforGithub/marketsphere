@@ -32,9 +32,9 @@ export default function Assistant() {
     <section className="flex-1 bg-indigo-600 text-white rounded-2xl p-6 md:p-7 flex flex-col gap-3.5">
       <h2 className="text-2xl font-bold">Ask the shopping assistant</h2>
       <form onSubmit={ask} className="flex gap-2.5">
-        <label className="flex-1 flex items-center gap-2.5 bg-white rounded-xl px-3.5 h-12">
+        <label className="flex-1 min-w-0 flex items-center gap-2.5 bg-white rounded-xl px-3.5 h-12">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-          <input aria-label="Ask a question" className="flex-1 outline-none text-slate-900 bg-transparent" placeholder="e.g. something warm for winter under $30" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input aria-label="Ask a question" className="flex-1 min-w-0 outline-none text-slate-900 bg-transparent" placeholder="e.g. something warm for winter under $30" value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
         {loading
           ? <button type="button" className="btn-dark h-12" onClick={() => abort.current?.abort()}>Cancel</button>
