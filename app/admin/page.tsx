@@ -43,7 +43,7 @@ export default function Admin() {
             <thead>
               <tr className="text-left text-slate-500 border-b border-slate-200">
                 <th className="font-medium py-2">Seller</th><th className="font-medium">Orders</th><th className="font-medium w-1/3">Gross</th>
-                <th className="font-medium">Commission</th><th className="font-medium text-right">Payout</th>
+                <th className="font-medium pl-6">Commission</th><th className="font-medium text-right">Payout</th>
               </tr>
             </thead>
             <tbody>
@@ -57,7 +57,7 @@ export default function Admin() {
                       <span className="w-20 text-right">{price(x.gross_cents)}</span>
                     </div>
                   </td>
-                  <td className="text-slate-600">{price(x.commission_cents)}</td>
+                  <td className="text-slate-600 pl-6">{price(x.commission_cents)}</td>
                   <td className="text-right font-semibold">{price(x.payout_cents)}</td>
                 </tr>
               ))}
