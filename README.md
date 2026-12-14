@@ -4,6 +4,8 @@ A multi-vendor marketplace. Sellers manage their catalog and stock. Customers br
 
 Built with Next.js (App Router, TypeScript, Tailwind) and PostgreSQL.
 
+**Live:** https://marketsphere-phi.vercel.app
+
 ## Features
 
 - **Catalog**: search, category filter, product pages with variants (SKUs) and reviews
